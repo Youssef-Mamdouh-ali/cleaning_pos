@@ -1,3 +1,4 @@
+
 class InvoiceItem {
   final int? id;
   final int? invoiceId;
@@ -5,7 +6,9 @@ class InvoiceItem {
   final String productName;
   final int quantity;
   final double unitPrice;
-  final double subtotal;
+  final double unitCost;
+
+  double get subtotal => quantity * unitPrice;
 
   InvoiceItem({
     this.id,
@@ -14,7 +17,8 @@ class InvoiceItem {
     required this.productName,
     required this.quantity,
     required this.unitPrice,
-  }) : subtotal = quantity * unitPrice;
+    this.unitCost = 0,
+  });
 
   Map<String, dynamic> toMap() {
     return {
@@ -24,6 +28,7 @@ class InvoiceItem {
       'product_name': productName,
       'quantity': quantity,
       'unit_price': unitPrice,
+      'unit_cost': unitCost,
       'subtotal': subtotal,
     };
   }
@@ -36,6 +41,27 @@ class InvoiceItem {
       productName: map['product_name'] as String,
       quantity: map['quantity'] as int,
       unitPrice: (map['unit_price'] as num).toDouble(),
+      unitCost: (map['unit_cost'] as num?)?.toDouble() ?? 0,
+    );
+  }
+
+  InvoiceItem copyWith({
+    int? id,
+    int? invoiceId,
+    int? productId,
+    String? productName,
+    int? quantity,
+    double? unitPrice,
+    double? unitCost,
+  }) {
+    return InvoiceItem(
+      id: id ?? this.id,
+      invoiceId: invoiceId ?? this.invoiceId,
+      productId: productId ?? this.productId,
+      productName: productName ?? this.productName,
+      quantity: quantity ?? this.quantity,
+      unitPrice: unitPrice ?? this.unitPrice,
+      unitCost: unitCost ?? this.unitCost,
     );
   }
 }
@@ -77,7 +103,7 @@ class Invoice {
       date: DateTime.parse(map['date'] as String),
       total: (map['total'] as num).toDouble(),
       discount: (map['discount'] as num?)?.toDouble() ?? 0,
-      paidAmount: (map['paid_amount'] as num).toDouble(),
+      paidAmount: (map['paid_amount'] as num?)?.toDouble() ?? 0,
     );
   }
 }

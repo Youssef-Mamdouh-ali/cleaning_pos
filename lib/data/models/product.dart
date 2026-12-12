@@ -5,8 +5,9 @@ class Product {
   final double price;
   final double costPrice;
   final int quantity;
-  final String category;
+  final int? categoryId;
   final int minQuantityAlert;
+
   Product({
     this.id,
     required this.name,
@@ -14,7 +15,7 @@ class Product {
     required this.price,
     this.costPrice = 0,
     required this.quantity,
-    this.category = 'عام',
+    this.categoryId,
     this.minQuantityAlert = 5,
   });
 
@@ -26,7 +27,7 @@ class Product {
       'price': price,
       'cost_price': costPrice,
       'quantity': quantity,
-      'category': category,
+      'category_id': categoryId,
       'min_quantity_alert': minQuantityAlert,
     };
   }
@@ -38,9 +39,10 @@ class Product {
       barcode: map['barcode'] as String,
       price: (map['price'] as num).toDouble(),
       costPrice: (map['cost_price'] as num?)?.toDouble() ?? 0,
-      quantity: map['quantity'] as int,
-      category: map['category'] as String? ?? 'عام',
-      minQuantityAlert: map['min_quantity_alert'] as int? ?? 5,
+      quantity: map['quantity'] as int? ?? 0,
+      categoryId: map['category_id'] as int?,
+      minQuantityAlert:
+      map['min_quantity_alert'] as int? ?? 5,
     );
   }
 
@@ -51,7 +53,7 @@ class Product {
     double? price,
     double? costPrice,
     int? quantity,
-    String? category,
+    int? categoryId,
     int? minQuantityAlert,
   }) {
     return Product(
@@ -61,8 +63,9 @@ class Product {
       price: price ?? this.price,
       costPrice: costPrice ?? this.costPrice,
       quantity: quantity ?? this.quantity,
-      category: category ?? this.category,
-      minQuantityAlert: minQuantityAlert ?? this.minQuantityAlert,
+      categoryId: categoryId ?? this.categoryId,
+      minQuantityAlert:
+      minQuantityAlert ?? this.minQuantityAlert,
     );
   }
 }

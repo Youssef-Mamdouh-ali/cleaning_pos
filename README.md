@@ -195,7 +195,7 @@ git clone https://github.com/Youssef-Mamdouh-ali/cleaning_pos.git
 Navigate to the project:
 
 ```bash
-cd cleaning_pos
+cd MatrixPOS
 ```
 
 Install dependencies:

@@ -1,4 +1,6 @@
-import '../../core/utils/result.dart';
+import '../../core/constants/app_strings.dart';
+import '../../core/errors/guard.dart';
+import '../../core/errors/result.dart';
 import '../database/database_helper.dart';
 import '../models/invoice.dart';
 
@@ -8,62 +10,34 @@ class InvoiceRepository {
   InvoiceRepository({DatabaseHelper? database})
       : _db = database ?? DatabaseHelper.instance;
 
+  Future<Result<int>> create(Invoice invoice) => guard(
+        () => _db.createInvoice(invoice),
+    message: AppStrings.posCheckoutFailed,
+  );
 
-  Future<Result<int>> create(Invoice invoice) async {
-    try {
-      final id = await _db.createInvoice(invoice);
-
-      return Result.success(id);
-    } catch (e) {
-      return Result.failure(
-        'تعذر تسجيل الفاتورة: $e',
-      );
-    }
-  }
-
-
-  Future<Result<List<Invoice>>> getAll({
-    DateTime? from,
-    DateTime? to,
-  }) async {
-    try {
-      final invoices = await _db.getAllInvoices(
-        from: from,
-        to: to,
+  Future<Result<List<Invoice>>> getAll({DateTime? from, DateTime? to}) =>
+      guard(
+            () => _db.getAllInvoices(from: from, to: to),
+        message: AppStrings.invoicesLoadFailed,
       );
 
-      return Result.success(invoices);
-    } catch (e) {
-      return Result.failure(
-        'تعذر تحميل الفواتير: $e',
-      );
-    }
-  }
+  Future<Result<List<InvoiceItem>>> getItems(int invoiceId) => guard(
+        () => _db.getInvoiceItems(invoiceId),
+    message: AppStrings.invoiceItemsLoadFailed,
+  );
 
-  Future<Result<List<InvoiceItem>>> getItems(
-      int invoiceId,
-      ) async {
-    try {
-      final items = await _db.getInvoiceItems(invoiceId);
+  Future<Result<double>> getTodayTotal() => guard(
+        () => _db.getTodaySalesTotal(),
+    message: AppStrings.todaySalesFailed,
+  );
 
-      return Result.success(items);
-    } catch (e) {
-      return Result.failure(
-        'تعذر تحميل تفاصيل الفاتورة: $e',
-      );
-    }
-  }
+  Future<Result<String>> nextNumber(DateTime now) => guard(
+        () => _db.nextInvoiceNumber(now),
+    message: AppStrings.posCheckoutFailed,
+  );
 
-
-  Future<Result<double>> getTodayTotal() async {
-    try {
-      final total = await _db.getTodaySalesTotal();
-
-      return Result.success(total);
-    } catch (e) {
-      return Result.failure(
-        'تعذر حساب مبيعات اليوم: $e',
-      );
-    }
-  }
+  Future<Result<Invoice?>> getByNumber(String number) => guard(
+        () => _db.getInvoiceByNumber(number),
+    message: AppStrings.invoicesLoadFailed,
+  );
 }
